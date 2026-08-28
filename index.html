@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Vedonlyöntianalyytikko</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Pro Analyytikko & Vetopäiväkirja</h1>
+
+        <div class="card">
+            <h2>1. Syötä ottelun tiedot</h2>
+            <div class="input-group">
+                <label for="matchName">Ottelu (esim. HIFK - Ässät)</label>
+                <input type="text" id="matchName" placeholder="Syötä ottelun nimi">
+            </div>
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="homeXG">Koti xG</label>
+                    <input type="number" id="homeXG" step="0.1" value="2.5">
+                </div>
+                <div class="input-group">
+                    <label for="awayXG">Vieras xG</label>
+                    <input type="number" id="awayXG" step="0.1" value="1.5">
+                </div>
+                <div class="input-group">
+                    <label for="bookieOdds">Kerroin (Kotivoitto)</label>
+                    <input type="number" id="bookieOdds" step="0.01" value="1.80">
+                </div>
+            </div>
+            <button id="calcBtn">Analysoi kohde</button>
+        </div>
+
+        <div class="results" id="results">
+            <h2>2. Markkina-analyysi</h2>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <h3>1X2 -markkina</h3>
+                    <p>1: <span id="prob1"></span>% (Raja: <span id="trueOdds1"></span>)</p>
+                    <p>X: <span id="probX"></span>% (Raja: <span id="trueOddsX"></span>)</p>
+                    <p>2: <span id="prob2"></span>% (Raja: <span id="trueOdds2"></span>)</p>
+                </div>
+                <div class="stat-box">
+                    <h3>Maalit (O/U 2.5)</h3>
+                    <p>Yli 2.5: <span id="probO25"></span>% (Raja: <span id="trueO25"></span>)</p>
+                    <p>Alle 2.5: <span id="probU25"></span>% (Raja: <span id="trueU25"></span>)</p>
+                </div>
+                <div class="stat-box">
+                    <h3>Molemmat tekee maalin (BTTS)</h3>
+                    <p>Kyllä: <span id="probBttsY"></span>% (Raja: <span id="trueBttsY"></span>)</p>
+                    <p>Ei: <span id="probBttsN"></span>% (Raja: <span id="trueBttsN"></span>)</p>
+                </div>
+            </div>
+
+            <div id="valueResult"></div>
+            <button class="save-btn" id="saveBtn">Tallenna vetopäiväkirjaan</button>
+        </div>
+
+        <div class="card mt-2">
+            <h2>3. Avoin vetopäiväkirja</h2>
+            <div class="table-responsive">
+                <table id="betsTable">
+                    <thead>
+                        <tr>
+                            <th>Ottelu</th>
+                            <th>Kerroin</th>
+                            <th>EV</th>
+                            <th>Panos (Kelly)</th>
+                            <th>Toiminto</th>
+                        </tr>
+                    </thead>
+                    <tbody id="betsBody">
+                        <!-- JS renderöi -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- TÄRKEÄÄ: Moduulien tuonti vaatii tyypin "module" -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>

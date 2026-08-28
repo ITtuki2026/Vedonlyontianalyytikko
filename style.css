@@ -1,0 +1,39 @@
+* { box-sizing: border-box; }
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+    color: #333;
+    margin: 0;
+    padding: 2rem 1rem;
+}
+.container { max-width: 900px; margin: 0 auto; }
+h1 { text-align: center; color: #1a1a1a; margin-bottom: 2rem; }
+h2 { font-size: 1.25rem; border-bottom: 2px solid #007bff; padding-bottom: 0.5rem; margin-top: 0; }
+.card {
+    background: #fff; padding: 1.5rem; border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 1.5rem;
+}
+.input-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+.input-group { flex: 1; min-width: 200px; margin-bottom: 1rem; display: flex; flex-direction: column; }
+label { font-weight: 600; margin-bottom: 0.5rem; font-size: 0.9rem; color: #555; }
+input { padding: 0.75rem; border: 1px solid #ccd0d5; border-radius: 6px; font-size: 1rem; }
+button {
+    background-color: #007bff; color: white; border: none; padding: 0.75rem 1.5rem;
+    font-size: 1rem; font-weight: 600; border-radius: 6px; cursor: pointer; width: 100%; transition: background 0.2s;
+}
+button:hover { background-color: #0056b3; }
+.save-btn { background-color: #28a745; display: none; margin-top: 1rem; }
+.save-btn:hover { background-color: #218838; }
+.results { display: none; background: #fff; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 1.5rem; }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem; }
+.stat-box { background: #f8f9fa; padding: 1rem; border-radius: 6px; border: 1px solid #e9ecef; }
+.stat-box h3 { margin-top: 0; font-size: 1rem; color: #495057; }
+.stat-box p { margin: 0.5rem 0; font-size: 0.95rem; }
+.value-bet { color: #155724; background-color: #d4edda; padding: 1rem; border-left: 5px solid #28a745; border-radius: 4px; }
+.no-value { color: #721c24; background-color: #f8d7da; padding: 1rem; border-left: 5px solid #dc3545; border-radius: 4px; }
+.table-responsive { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+th, td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid #dee2e6; }
+th { background-color: #f8f9fa; font-weight: 600; color: #495057; }
+.delete-btn { background-color: #dc3545; padding: 0.4rem 0.8rem; font-size: 0.875rem; width: auto; }
+.delete-btn:hover { background-color: #c82333; }
